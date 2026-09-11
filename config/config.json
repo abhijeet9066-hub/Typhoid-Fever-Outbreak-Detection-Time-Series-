@@ -1,0 +1,10 @@
+{
+  "project": "Typhoid Outbreak Time-Series Surveillance",
+  "osf_node": "n9cke",
+  "osf_api_root": "https://api.osf.io/v2/nodes/n9cke/files/osfstorage/",
+  "target_filename": "Typhoid_Outbreak_Time_Series_2000_2022.xlsx",
+  "source_doi": "10.17605/OSF.IO/N9CKE",
+  "article_doi": "10.1038/s41597-024-04289-7",
+  "baseline_periods": 4,
+  "alert_sigma_multiplier": 3.0
+}

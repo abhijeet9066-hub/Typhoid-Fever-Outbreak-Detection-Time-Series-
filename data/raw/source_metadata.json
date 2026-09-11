@@ -1,0 +1,30 @@
+{
+  "dataset": "Time series data on typhoid fever incidence during outbreaks from 2000 to 2022",
+  "osf_node": "n9cke",
+  "source_doi": "10.17605/OSF.IO/N9CKE",
+  "article_doi": "10.1038/s41597-024-04289-7",
+  "target_filename": "Typhoid_Outbreak_Time_Series_2000_2022.xlsx",
+  "download_url": "https://osf.io/download/kew4d/",
+  "retrieved_at_utc": "2026-09-11T07:26:30.914603+00:00",
+  "sha256": "3cbf45df37eb657dfaac4d957a1a8f6a5fbbf7fe51755d3cdce1c20531334838",
+  "downloaded_bytes": 166629,
+  "workbook_sheets": {
+    "Typhoid outbreaks summary": {
+      "max_row": 1001,
+      "max_column": 43
+    },
+    "Time-series data": {
+      "max_row": 1627,
+      "max_column": 14
+    },
+    "Age distribution": {
+      "max_row": 999,
+      "max_column": 63
+    },
+    "Dictionary": {
+      "max_row": 973,
+      "max_column": 17
+    }
+  },
+  "synthetic_data": false
+}

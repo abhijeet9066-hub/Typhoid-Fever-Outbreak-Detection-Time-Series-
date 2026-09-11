@@ -1,0 +1,8 @@
+asset,layer,source_or_derivation,status,notes
+data/raw/Typhoid_Outbreak_Time_Series_2000_2022.xlsx,raw,OSF DOI 10.17605/OSF.IO/N9CKE,downloaded,"Published research workbook"
+data/raw/source_metadata.json,raw,src/01_extract_osf.py,generated,"Retrieval timestamp, SHA-256, file URL, workbook schema"
+data/processed/outbreak_time_series.csv,processed,src/02_build_surveillance.py,generated,"Cleaned time series with retrospective screening features"
+data/processed/outbreak_summary_analytics.csv,processed,src/02_build_surveillance.py,generated,"One-row-per-study outbreak summaries"
+data/processed/alert_periods.csv,processed,src/02_build_surveillance.py,generated,"Retrospective screening-alert periods"
+data/processed/data_quality_summary.csv,processed,src/02_build_surveillance.py,generated,"Source and analytical quality checks"
+data/processed/typhoid_surveillance.sqlite,warehouse,src/03_build_sqlite.py,generated,"SQLite analytical warehouse"

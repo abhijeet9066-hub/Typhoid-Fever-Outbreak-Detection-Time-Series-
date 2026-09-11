@@ -1,32 +1,70 @@
-# Power BI Dashboard Blueprint — Typhoid Fever Outbreak Detection
+# Power BI Dashboard Blueprint
 
-## Data Source
-Import `data/processed/powerbi_fact_main.csv`.
+## Page 1 — Outbreak Portfolio Overview
 
-## Model
-Create a Calendar table and relate it to the main date field.
+Cards:
+- retained outbreak series
+- total retained curve cases
+- retrospective alert periods
+- median/average time to peak
 
-## Pages
+Visuals:
+- outbreak series by country
+- peak curve cases by Study ID
 
-### 1. Executive Overview
-- KPI cards: Total Records, High Risk Rate, Average Value
-- Monthly trend line chart
-- Top categories bar chart
+Mandatory note:
 
-### 2. Deep-Dive Analysis
-- Slicers: date, region/category, segment
-- Matrix table with category performance
-- Drill-through page for individual case/entity
+> The source consists of known outbreaks. Screening alerts are retrospective analytical flags, not validated prospective outbreak alarms.
 
-### 3. ML Insights
-- Prediction probability distribution
-- Feature importance bar chart
-- Confusion matrix table from model output
+## Page 2 — Epidemic Curves
 
-### 4. Recommendations
-- Risk segments
-- Business/clinical actions
-- Monitoring plan
+Line chart:
+- X: start_date
+- Y: curve_cases
+- small multiple / slicer: study_id
 
-## Design
-Use a clean blue/white executive theme. Keep 4–6 visuals per page.
+Overlay:
+- baseline_mean_4
+- alert_threshold
+
+## Page 3 — Retrospective Alerts
+
+Table:
+- Study ID
+- date
+- curve cases
+- baseline
+- threshold
+- percent change
+- alert flag
+
+## Page 4 — Peak & Duration Comparison
+
+Scatter:
+- days_to_peak
+- peak_curve_cases
+- bubble: cumulative_curve_cases
+
+Table:
+- observation_count
+- observed_span_days
+- median_interval_days
+
+## Page 5 — Geography
+
+Use country/location fields supplied by source workbook.
+
+Do not infer missing geography.
+
+## Page 6 — Data Quality & Methodology
+
+Show:
+- source DOI
+- article DOI
+- OSF retrieval hash
+- sheet detection results
+- missing-date count
+- missing No. of Patients count
+- alert formula
+- absence of non-outbreak controls
+- no ROC-AUC / accuracy claim

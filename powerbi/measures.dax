@@ -1,23 +1,32 @@
--- Power BI DAX Measures for Typhoid Fever Outbreak Detection
+Curve Cases =
+SUM(TimeSeries[curve_cases])
 
-Total Records = COUNTROWS('powerbi_fact_main')
+Cumulative Curve Cases =
+SUM(OutbreakSummary[cumulative_curve_cases])
 
-Distinct Entities = DISTINCTCOUNT('powerbi_fact_main'[id])
+Outbreak Series =
+DISTINCTCOUNT(TimeSeries[study_id])
 
-Average Value = AVERAGE('powerbi_fact_main'[value])
+Retrospective Alert Periods =
+SUM(TimeSeries[retrospective_alert])
 
-High Risk Count =
+Alerted Series =
 CALCULATE(
-    [Total Records],
-    'powerbi_fact_main'[target] = 1
+    DISTINCTCOUNT(TimeSeries[study_id]),
+    TimeSeries[retrospective_alert] = 1
 )
 
-High Risk Rate =
-DIVIDE([High Risk Count], [Total Records])
+Peak Curve Cases =
+MAX(TimeSeries[curve_cases])
 
-YoY Change =
-VAR CurrentValue = [Total Records]
-VAR PreviousValue =
-    CALCULATE([Total Records], DATEADD('Calendar'[Date], -1, YEAR))
-RETURN
-DIVIDE(CurrentValue - PreviousValue, PreviousValue)
+Average Days to Peak =
+AVERAGE(OutbreakSummary[days_to_peak])
+
+Average Days to First Alert =
+AVERAGE(OutbreakSummary[days_to_first_alert])
+
+Alert Period Share =
+DIVIDE(
+    [Retrospective Alert Periods],
+    COUNTROWS(TimeSeries)
+)

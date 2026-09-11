@@ -1,0 +1,12 @@
+metric,value
+source_time_series_sheet,Time-series data
+source_summary_sheet,Typhoid outbreaks summary
+raw_time_series_rows,1626
+raw_summary_rows,43
+rows_missing_study_id,0
+rows_with_unparseable_start_date,0
+rows_missing_no_of_patients,0
+duplicate_study_startdate_rows,0
+analytical_rows_retained,1626
+study_ids_retained,39
+retrospective_alert_rows,145
